@@ -43,6 +43,7 @@ k.lead(s, "リード文。");
 k.callout(pres, s, "気づき", "ここにポイント。");
 k.footer(s, 2);
 
+k.section(pres, { title: "Agenda", items: ["教員のお悩みあるある", "キャリア設計", "事例"], page: 2 });
 k.closing(pres, { title: "まとめ", sub: "ひとこと", rows: [["A","Bへ"]] });
 pres.writeFile({ fileName: "<出力名>.pptx" }).then(f => console.log("WROTE", f));
 ```

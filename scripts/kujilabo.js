@@ -56,8 +56,27 @@ const shadow = () => ({ type: "outer", color: "9BB4CC", blur: 7, offset: 3, angl
 // Gradient header band (bottom-right corner snipped) + full logo top-right on white.
 function brandBand(pres, slide) {
   slide.addImage({ path: BAND_PNG, x: 0, y: 0, w: W, h: BAND_H });
-  const lh = 0.5, lw = lh * LOGO.fullColor.ar;
+  const lh = 0.62, lw = lh * LOGO.fullColor.ar;
   slide.addImage({ path: LOGO.fullColor.path, x: W - MARGIN - lw, y: (BAND_H - lh) / 2, w: lw, h: lh });
+}
+
+// Full-gradient section/divider slide (Agenda・扉など). Band PNG stretched full-height.
+// opts: { title, items: [string], page }
+function section(pres, opts = {}) {
+  const s = pres.addSlide();
+  s.addImage({ path: BAND_PNG, x: 0, y: 0, w: W, h: H });
+  const lh = 0.62, lw = lh * LOGO.fullWhite.ar;
+  s.addImage({ path: LOGO.fullWhite.path, x: W - MARGIN - lw, y: (BAND_H - lh) / 2, w: lw, h: lh });
+  if (opts.title) {
+    s.addText(opts.title, { x: MARGIN, y: 0, w: 9.3, h: BAND_H, align: "left", valign: "middle", fontFace: T.FONT, fontSize: 22, color: T.WHITE, bold: true, margin: 0 });
+  }
+  if (opts.items && opts.items.length) {
+    opts.items.forEach((item, i) => {
+      s.addText(`${i + 1}．${item}`, { x: MARGIN + 0.5, y: 1.8 + i * 1.2, w: W - MARGIN * 2 - 0.5, h: 0.9, fontFace: T.FONT, fontSize: 22, color: T.WHITE, bold: true, margin: 0 });
+    });
+  }
+  if (opts.page != null) footer(s, opts.page, true);
+  return s;
 }
 
 // Content-slide title INSIDE the band (white) + circled number. num="list" omits the number.
@@ -127,4 +146,4 @@ function closing(pres, opts = {}) {
   return s;
 }
 
-module.exports = { pptxgen, createPres, T, W, H, MARGIN, BAND_H, CIRCLED, LOGO, shadow, brandBand, header, lead, callout, card, footer, cover, closing };
+module.exports = { pptxgen, createPres, T, W, H, MARGIN, BAND_H, CIRCLED, LOGO, shadow, brandBand, header, lead, callout, card, footer, cover, section, closing };
